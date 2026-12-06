@@ -60,6 +60,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:6px 4px;bord
     <p class="small">A photo is kept every 15 checks, and on every check where the AI thinks it sees a failure. Photos you send go to the Printer Buddy dataset and make the next model better. Nothing is sent while sending is off.</p>
     <div class="row"><label><input type="checkbox" id="contrib"> Allow sending photos</label>
       <label><input type="checkbox" id="autosend"> Send them by themselves when a print ends</label><span id="cmsg" class="small"></span></div>
+    <p class="small" id="idinfo"></p>
     <p class="small">Automatic sending labels each print's photos from how it ended: a finished print's photos as "looks fine" (anything the AI flagged was a false alarm), a cancelled or failed print's flagged photos with what the AI saw. Your own labels are never changed.</p>
     <div id="frames" class="frames"></div></div></section>
 </main>
@@ -128,6 +129,7 @@ $('autosend').onchange = async () => { await api('/api/settings', {body: {autose
 async function loadFrames(){
   const j = await api('/api/frames'); labelsAll = j.labels;
   $('contrib').checked = j.contribute; $('autosend').checked = j.autosend; $('autosend').disabled = !j.contribute;
+  $('idinfo').textContent = j.upload_ids ? 'Uploads use box ID pool from /register-app: ' + j.upload_ids + ' ready, next slot ' + (j.upload_next + 1) + '.' : '';
   const nice = l => l === 'ok' ? 'looks fine' : l.replace('_', ' ');
   $('frames').innerHTML = j.frames.length ? j.frames.map(f => {
     const top = Object.entries(f.scores).sort((a,b) => b[1]-a[1])[0] || ['', 0];
