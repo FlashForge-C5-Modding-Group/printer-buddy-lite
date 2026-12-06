@@ -41,6 +41,15 @@ with `/?action=snapshot` and `/snapshot`, and writes the first that answers to `
 
 ### Sending photos to the dataset
 
+Photos go up under the Printer Buddy **pblc5** app: the plugin ships a pool of 50 registered
+box IDs (`app-ids.csv`), installed into the plugin's data directory on first install, so
+uploading works out of the box. The pool is shared by every C5 running this plugin, with a
+server-side daily limit per box ID (50 photos) and per IP (200) — your printer's photos count
+against the shared pool. To label photos as your own app instead, register one at Printer
+Buddy's Discord (`/register-app name:yourapp`) and put the `id,key` lines from the returned
+CSV in the plugin's data directory as `app-ids.csv` (it replaces the bundled pool, no restart
+needed).
+
 With `contribute` and `autosend` on, photos labelled automatically when a print ends are sent one in every
 `autosend_every` (default 25; the count carries over between prints). The rest aren't sent. Photos you label
 yourself are always sent.
