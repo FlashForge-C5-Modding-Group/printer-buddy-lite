@@ -56,14 +56,6 @@ mkdir -p "$DATA/data/frames"
 }
 JSON
 
-# Seed the upload credentials: the repo ships a pool of app box IDs (the
-# Printer Buddy /register-app CSV). Copied once, only when the data dir has
-# none yet — a user's own app-ids.csv always wins and survives updates.
-if [ -f "$HERE/app-ids.csv" ] && [ ! -f "$DATA/data/app-ids.csv" ]; then
-    cp "$HERE/app-ids.csv" "$DATA/data/app-ids.csv"
-    echo "Printer Buddy Lite: upload ID pool installed (app pblc5)"
-fi
-
 # Keep every payload/data file readable and writable, directories traversable,
 # and every script or native entry point executable.
 chmod -R a+rwX "$HERE" "$DATA"
